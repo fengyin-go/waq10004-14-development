@@ -1,3 +1,4 @@
+import { buildCanopySeedRows } from './seed-canopy'
 import type { EntryRow } from './types'
 
 // 示例数据：首次打开时播种，之后浏览器里的改动优先，重置才会回到这份。
@@ -289,47 +290,8 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "附注": "物候记录样例3"
     }
   ],
-  "canopy": [
-    {
-      "id": 1,
-      "status": "草稿",
-      "pending": true,
-      "abnormal": false,
-      "观测点编号": "CANO-0001",
-      "覆盖类型": "冠层覆盖样例1",
-      "郁闭度": "冠层覆盖样例1",
-      "登记编号": "CANO-0001",
-      "负责人": "冠层覆盖样例1",
-      "生效版本": "冠层覆盖样例1",
-      "附注": "冠层覆盖样例1"
-    },
-    {
-      "id": 2,
-      "status": "待确认",
-      "pending": true,
-      "abnormal": true,
-      "观测点编号": "CANO-0002",
-      "覆盖类型": "冠层覆盖样例2",
-      "郁闭度": "冠层覆盖样例2",
-      "登记编号": "CANO-0002",
-      "负责人": "冠层覆盖样例2",
-      "生效版本": "冠层覆盖样例2",
-      "附注": "冠层覆盖样例2"
-    },
-    {
-      "id": 3,
-      "status": "已确认",
-      "pending": false,
-      "abnormal": false,
-      "观测点编号": "CANO-0003",
-      "覆盖类型": "冠层覆盖样例3",
-      "郁闭度": "冠层覆盖样例3",
-      "登记编号": "CANO-0003",
-      "负责人": "冠层覆盖样例3",
-      "生效版本": "冠层覆盖样例3",
-      "附注": "冠层覆盖样例3"
-    }
-  ],
+  // 冠层覆盖共 2800 条：含 GC-14 同点两期与 1397 个同点两期样点，见 seed-canopy.ts。
+  "canopy": buildCanopySeedRows(),
   "litter": [
     {
       "id": 1,

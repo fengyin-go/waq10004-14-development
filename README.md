@@ -7,14 +7,21 @@
 结果都持久化在浏览器 `localStorage` 里，刷新或重开浏览器都还在。dev server 已关掉自动打开页面，
 启动后按终端打印的地址手工打开。
 
+冠层覆盖额外播种 2800 条记录（含关键观测点 GC-14 的同点两期与 1397 个同点两期样点）。
+同点盖度复测视图（`/canopy/resurvey`）按「观测点编号 + 覆盖类型」双键配对两期覆盖，
+固定 50 条/页；覆盖复测单单独存放在 `eco-monitor:resurvey-orders`，
+样方接件页面位于 `/quadrat/dispatch`。
+
 ## 目录结构
 
 ```text
 .
 ├── frontend/                 Vue 3 + Vite + TypeScript 前端（唯一运行单元）
 │   ├── src/views/WorkbenchView.vue|tsx  全部模块共享工作台
+│   ├── src/views/CanopyResurveyView.vue  同点盖度复测视图（分页、申请复测单、覆盖更正、编号核查）
+│   ├── src/views/QuadratDispatchView.vue 植被样方接件页面（实领回执、重新比对待办、不可办旧单）
 │   ├── src/domain/           每个模块独立数据计算与状态逻辑
-│   ├── src/api/local-service.ts   本地数据服务：列表、筛选、动作流转、导出
+│   ├── src/api/local-service.ts   本地数据服务：列表、筛选、动作流转、导出、复测单链路
 │   ├── src/data/             模块元数据 / 示例数据 / localStorage 持久化
 │   └── vite.config.ts        dev server 配置（open: false，无 /api 代理）
 ├── .gitignore
@@ -69,4 +76,7 @@ npm run build
   `frontend/src/data/seed.ts`。
 - 状态流转由 `local-service.ts` 统一落盘，模块级字段校验和动作规则在
   `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。
-- 想回到初始数据：清掉浏览器里 `eco-monitor:entries` 这一项，或调用 `resetModule(模块)`。
+- 冠层覆盖复测规则（同点双键配对、盖度差、GC-14 北侧/联合互斥、更正排除旧单、实领回执）
+  集中在 `frontend/src/domain/canopy.ts`，复测单存取走 `frontend/src/data/resurvey-store.ts`。
+- 想回到初始数据：清掉浏览器里 `eco-monitor:entries` 这一项，或调用 `resetModule(模块)`；
+  复测单清 `eco-monitor:resurvey-orders`，或调用 `resetResurvey()`。
